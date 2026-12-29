@@ -1,19 +1,21 @@
 class Stack:
     def __init__(self):
-        self.items = []
+        self._items = []
 
     def push(self, item):
-        self.items.append(item)
-
-    def size(self):
-        return len(self.items)
+        self._items.append(item)
 
     def pop(self):
-        if len(self.items) == 0:
-            raise IndexError("stack is empty")
-        return self.items.pop()
+        self._require_items()
+        return self._items.pop()
 
     def peek(self):
-        if len(self.items) == 0:
+        self._require_items()
+        return self._items[-1]
+
+    def size(self):
+        return len(self._items)
+
+    def _require_items(self):
+        if not self._items:
             raise IndexError("stack is empty")
-        return self.items[-1]
