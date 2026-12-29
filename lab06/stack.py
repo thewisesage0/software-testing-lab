@@ -12,3 +12,8 @@ class Stack:
         if len(self.items) == 0:
             raise IndexError("stack is empty")
         return self.items.pop()
+
+    def peek(self):
+        if len(self.items) == 0:
+            raise IndexError("stack is empty")
+        return self.items[-1]
