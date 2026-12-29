@@ -69,6 +69,8 @@ def test_closed_account_rejects_deposit(account):
     (1000, 1999, 1),
     (9000, 10000, 0),
     (1000000, 1, 1000999),
+    (1, 2, 999),
+    (0.50, 1000, 0.50),
 ])
 def test_deposit_then_withdraw(account, deposit, withdrawal, expected):
     account.deposit(deposit)
