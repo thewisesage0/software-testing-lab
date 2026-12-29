@@ -11,3 +11,16 @@ def test_push_adds_an_item():
     stack = Stack()
     stack.push("a")
     assert stack.size() == 1
+
+
+def test_pop_returns_last_item_pushed():
+    stack = Stack()
+    stack.push("a")
+    stack.push("b")
+    assert stack.pop() == "b"
+    assert stack.pop() == "a"
+
+
+def test_pop_on_empty_stack_raises():
+    with pytest.raises(IndexError, match="stack is empty"):
+        Stack().pop()
