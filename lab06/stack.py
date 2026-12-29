@@ -7,3 +7,8 @@ class Stack:
 
     def size(self):
         return len(self.items)
+
+    def pop(self):
+        if len(self.items) == 0:
+            raise IndexError("stack is empty")
+        return self.items.pop()
