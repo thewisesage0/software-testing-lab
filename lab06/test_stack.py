@@ -24,3 +24,16 @@ def test_pop_returns_last_item_pushed():
 def test_pop_on_empty_stack_raises():
     with pytest.raises(IndexError, match="stack is empty"):
         Stack().pop()
+
+
+def test_peek_shows_top_without_removing_it():
+    stack = Stack()
+    stack.push("a")
+    stack.push("b")
+    assert stack.peek() == "b"
+    assert stack.size() == 2
+
+
+def test_peek_on_empty_stack_raises():
+    with pytest.raises(IndexError, match="stack is empty"):
+        Stack().peek()
