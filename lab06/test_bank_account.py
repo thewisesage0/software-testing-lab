@@ -57,3 +57,28 @@ def test_closed_account_rejects_deposit(account):
     account.close()
     with pytest.raises(ValueError, match="closed"):
         account.deposit(100)
+
+
+# ---------- Task 6.2: parametrized tests ----------
+@pytest.mark.parametrize("deposit, withdrawal, expected", [
+    (1, 1, 1000),
+    (1, 1001, 0),
+    (100, 50, 1050),
+    (500, 500, 1000),
+    (250.50, 50.25, 1200.25),
+    (1000, 1999, 1),
+    (9000, 10000, 0),
+    (1000000, 1, 1000999),
+])
+def test_deposit_then_withdraw(account, deposit, withdrawal, expected):
+    account.deposit(deposit)
+    account.withdraw(withdrawal)
+    assert account.balance == expected
+
+
+@pytest.mark.parametrize("method", ["deposit", "withdraw"])
+@pytest.mark.parametrize("amount", [0, -1, -0.01, -5000])
+def test_invalid_amounts_are_rejected(account, method, amount):
+    with pytest.raises(ValueError, match="greater than zero"):
+        getattr(account, method)(amount)
+    assert account.balance == 1000
